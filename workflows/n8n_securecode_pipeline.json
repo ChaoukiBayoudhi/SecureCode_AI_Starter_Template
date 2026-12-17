@@ -1,0 +1,60 @@
+{
+  "name": "SecureCode AI - Closed-Loop Pipeline",
+  "nodes": [
+    {
+      "name": "Submission Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "securecode-submit",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Run SAST + ML + Agents",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "http://web-api:8000/api/v1/analyze",
+        "method": "POST"
+      }
+    },
+    {
+      "name": "Check Sandbox Verification",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.status}}",
+              "operation": "equals",
+              "value2": "VERIFIED_BY_SANDBOX"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Submission Webhook": {
+      "main": [
+        [
+          {
+            "node": "Run SAST + ML + Agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SAST + ML + Agents": {
+      "main": [
+        [
+          {
+            "node": "Check Sandbox Verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

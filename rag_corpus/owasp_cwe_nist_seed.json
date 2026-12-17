@@ -1,0 +1,26 @@
+[
+  {
+    "doc_id": "OWASP-A03-CWE89",
+    "source": "OWASP Top 10 / CWE-89",
+    "cwe_id": "CWE-89",
+    "recommendation": "Use parameterized queries (prepared statements) instead of string concatenation or f-strings in SQL execution."
+  },
+  {
+    "doc_id": "OWASP-A03-CWE78",
+    "source": "OWASP Command Injection Cheat Sheet / CWE-78",
+    "cwe_id": "CWE-78",
+    "recommendation": "Avoid os.system() or shell=True; use subprocess.run() with an explicit argument list and strict input allowlisting."
+  },
+  {
+    "doc_id": "OWASP-A03-CWE79",
+    "source": "OWASP XSS Prevention Cheat Sheet / CWE-79",
+    "cwe_id": "CWE-79",
+    "recommendation": "Contextually encode or sanitize untrusted output; never assign raw user input to innerHTML."
+  },
+  {
+    "doc_id": "NIST-SSDF-PW8",
+    "source": "NIST SP 800-218 (SSDF) PW.8",
+    "cwe_id": "CWE-95",
+    "recommendation": "Eliminate dynamic code evaluation (eval/exec) on untrusted input and verify all fixes with automated security tests."
+  }
+]
